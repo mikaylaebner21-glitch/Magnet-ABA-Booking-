@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 
-// ??? CONSTANTS ????????????????????????????????????????????????????????????????
+// ─── CONSTANTS ────────────────────────────────────────────────────────────────
 const SESSION_DURATIONS = {
   shadow1: 120,
   shadow2: 120,
@@ -23,10 +23,10 @@ const APPT_DESCRIPTIONS = {
 };
 
 const APPT_ICONS = {
-  shadow1: "??",
-  shadow2: "??",
-  parent_interview: "???",
-  assessment: "??",
+  shadow1: "👥",
+  shadow2: "👥",
+  parent_interview: "🗣️",
+  assessment: "📋",
 };
 
 const CASCADE_WINDOW_MS = 15 * 1000; // 15s demo = 15min production
@@ -43,7 +43,7 @@ const US_STATES = [
   "Wisconsin","Wyoming","Washington D.C."
 ];
 
-// ??? INITIAL STAFF DATA ???????????????????????????????????????????????????????
+// ─── INITIAL STAFF DATA ───────────────────────────────────────────────────────
 // In production: priority order + licensed states come from Monday.com boards
 // Availability comes from CentralReach API
 const INITIAL_STAFF = {
@@ -121,7 +121,7 @@ const INITIAL_STAFF = {
   ],
 };
 
-// ??? HELPERS ?????????????????????????????????????????????????????????????????
+// ─── HELPERS ─────────────────────────────────────────────────────────────────
 function timeToMins(t) { const [h, m] = t.split(":").map(Number); return h * 60 + m; }
 function minsToTime(m) { return `${Math.floor(m/60).toString().padStart(2,"0")}:${(m%60).toString().padStart(2,"0")}`; }
 function formatTime(t) {
@@ -171,13 +171,13 @@ function getEligibleStaff(date, startTime, pool, duration, bookedSlots) {
   );
 }
 
-// ??? VIEWS ????????????????????????????????????????????????????????????????????
+// ─── VIEWS ────────────────────────────────────────────────────────────────────
 const VIEW = { BOOKING: "booking", ADMIN: "admin" };
 const STEPS = ["Type", "Date", "Time", "Details", "Confirmed"];
 const CS = { IDLE:"idle", AWAITING:"awaiting", TRAINER_CONFIRMED:"trainer_confirmed", SEARCHING:"searching", FAILED:"failed", BOTH:"both", EXPIRED:"expired" };
 const MOCK_OUTCOMES = ["timeout","timeout","confirm"];
 
-// ??? ROOT ?????????????????????????????????????????????????????????????????????
+// ─── ROOT ─────────────────────────────────────────────────────────────────────
 export default function App() {
   const [view, setView] = useState(VIEW.BOOKING);
   const [staff, setStaff] = useState(INITIAL_STAFF);
@@ -204,7 +204,7 @@ export default function App() {
   );
 }
 
-// ??? GLOBAL STYLES ????????????????????????????????????????????????????????????
+// ─── GLOBAL STYLES ────────────────────────────────────────────────────────────
 function GlobalStyles() {
   return <style>{`
     *{box-sizing:border-box;margin:0;padding:0}
@@ -273,13 +273,13 @@ function GlobalStyles() {
   `}</style>;
 }
 
-// ??? ADMIN LOGIN ??????????????????????????????????????????????????????????????
+// ─── ADMIN LOGIN ──────────────────────────────────────────────────────────────
 function AdminLogin({ pw, setPw, error, onLogin, onBack }) {
   return (
     <div style={{ minHeight:"100vh", display:"flex", alignItems:"center", justifyContent:"center", padding:24 }}>
       <div style={{ width:"100%", maxWidth:380 }} className="fade-up">
         <div style={{ textAlign:"center", marginBottom:32 }}>
-          <div style={{ fontSize:36, marginBottom:10 }}>??</div>
+          <div style={{ fontSize:36, marginBottom:10 }}>🔐</div>
           <h2 style={{ fontFamily:"'Fraunces',serif", fontSize:24, fontWeight:300, color:"#fff" }}>Admin Panel</h2>
           <p style={{ color:"#5a5a7a", fontSize:13, marginTop:6 }}>Enter your admin password to continue.</p>
         </div>
@@ -287,15 +287,15 @@ function AdminLogin({ pw, setPw, error, onLogin, onBack }) {
           onChange={e => setPw(e.target.value)} onKeyDown={e => e.key === "Enter" && onLogin()}
           style={{ marginBottom:10 }} />
         {error && <div className="error-box" style={{ marginBottom:10 }}>Incorrect password.</div>}
-        <button className="primary-btn" style={{ width:"100%", marginBottom:10 }} onClick={onLogin}>Unlock ?</button>
-        <button className="ghost-btn" style={{ width:"100%" }} onClick={onBack}>? Back to Scheduler</button>
+        <button className="primary-btn" style={{ width:"100%", marginBottom:10 }} onClick={onLogin}>Unlock →</button>
+        <button className="ghost-btn" style={{ width:"100%" }} onClick={onBack}>← Back to Scheduler</button>
         <p style={{ textAlign:"center", fontSize:11, color:"#3a3a5a", marginTop:12 }}>Demo password: admin123</p>
       </div>
     </div>
   );
 }
 
-// ??? ADMIN PANEL ??????????????????????????????????????????????????????????????
+// ─── ADMIN PANEL ──────────────────────────────────────────────────────────────
 function AdminPanel({ staff, setStaff, onBack }) {
   const [tab, setTab] = useState("rbts");
   const [dragging, setDragging] = useState(null);
@@ -374,9 +374,9 @@ function AdminPanel({ staff, setStaff, onBack }) {
         </div>
         <div style={{ display:"flex", gap:8, alignItems:"center" }}>
           <div style={{ fontSize:11, color:"#3a3a5a", background:"#12121a", border:"1px solid #2a2a3a", borderRadius:6, padding:"4px 10px" }}>
-            ?? Monday.com sync coming soon
+            🔗 Monday.com sync coming soon
           </div>
-          <button className="ghost-btn" onClick={onBack}>? Scheduler</button>
+          <button className="ghost-btn" onClick={onBack}>← Scheduler</button>
         </div>
       </header>
 
@@ -407,7 +407,7 @@ function AdminPanel({ staff, setStaff, onBack }) {
                   onDragEnd={() => { setDragging(null); setDragOver(null); }}
                   style={{ opacity: dragging === idx ? 0.4 : 1, background: dragOver === idx && dragging !== idx ? "#1a1a2e" : "transparent", borderRadius:6, transition:"background .15s" }}
                 >
-                  <span className="drag-handle">?</span>
+                  <span className="drag-handle">⠿</span>
                   <span className="priority-badge">#{idx + 1}</span>
                   <div style={{ flex:1, minWidth:0 }}>
                     <div style={{ fontSize:14, fontWeight:500, color: member.active ? "#e8e4dc" : "#4a4a5a" }}>{member.name}</div>
@@ -441,7 +441,7 @@ function AdminPanel({ staff, setStaff, onBack }) {
                     onDragOver={e => { e.preventDefault(); setDragOver(idx); }}
                     onDrop={() => { moveItem(dragging, dragOver); setDragging(null); setDragOver(null); }}
                     onDragEnd={() => { setDragging(null); setDragOver(null); }}
-                  >?</span>
+                  >⠿</span>
                   <div style={{ flex:1 }}>
                     <div style={{ fontSize:14, fontWeight:600, color: bcba.active ? "#fff" : "#4a4a5a" }}>{bcba.name}</div>
                     <div style={{ fontSize:11, color:"#4a4a6a" }}>{bcba.email}</div>
@@ -464,7 +464,7 @@ function AdminPanel({ staff, setStaff, onBack }) {
                       <span style={{ fontSize:10, color:"#6b63ff", marginLeft:2 }}>P{bcba.statePriority[state]||1}</span>
                       {editingStates === bcba.id && (
                         <button onClick={() => removeStateFromBCBA(bcba.id, state)}
-                          style={{ background:"none", border:"none", color:"#ff7070", cursor:"pointer", fontSize:12, padding:"0 0 0 2px", lineHeight:1 }}>?</button>
+                          style={{ background:"none", border:"none", color:"#ff7070", cursor:"pointer", fontSize:12, padding:"0 0 0 2px", lineHeight:1 }}>✕</button>
                       )}
                     </div>
                   ))}
@@ -474,7 +474,7 @@ function AdminPanel({ staff, setStaff, onBack }) {
                   <div style={{ display:"flex", gap:6, flexWrap:"wrap", alignItems:"center" }}>
                     <select className="input-field" style={{ flex:2, minWidth:140, fontSize:12, padding:"7px 10px" }}
                       value={newState} onChange={e => setNewState(e.target.value)}>
-                      <option value="">Select state�</option>
+                      <option value="">Select state…</option>
                       {US_STATES.filter(s => !bcba.states.includes(s)).map(s => <option key={s}>{s}</option>)}
                     </select>
                     <select className="input-field" style={{ width:80, fontSize:12, padding:"7px 10px" }}
@@ -492,7 +492,7 @@ function AdminPanel({ staff, setStaff, onBack }) {
                 ) : (
                   <button className="ghost-btn" style={{ fontSize:12, padding:"6px 14px" }}
                     onClick={() => { setEditingStates(bcba.id); setNewState(""); setNewStatePriority(1); }}>
-                    ?? Edit States & Priority
+                    ✏️ Edit States & Priority
                   </button>
                 )}
 
@@ -521,7 +521,7 @@ function AdminPanel({ staff, setStaff, onBack }) {
   );
 }
 
-// ??? BOOKING APP ??????????????????????????????????????????????????????????????
+// ─── BOOKING APP ──────────────────────────────────────────────────────────────
 function BookingApp({ staff, onAdminClick }) {
   const [step, setStep] = useState(0);
   const [apptType, setApptType] = useState(null);
@@ -572,14 +572,14 @@ function BookingApp({ staff, onAdminClick }) {
     if (attempt >= trainers.length || attempt >= 3) {
       clearInterval(cascadeCountdownInterval.current);
       setCascadeState(CS.FAILED);
-      logCascade("All staff exhausted � booking cancelled. Trainee notified to rebook.", "error");
+      logCascade("All staff exhausted — booking cancelled. Trainee notified to rebook.", "error");
       return;
     }
     const trainer = trainers[attempt];
     setCurrentTrainer(trainer);
     setCurrentTrainerAttempt(attempt);
     setCascadeCountdown(CASCADE_WINDOW_MS);
-    logCascade(`${attempt === 0 ? "Staff notified" : "Escalating"}: ${trainer.name} � 15 min to confirm.`, "info");
+    logCascade(`${attempt === 0 ? "Staff notified" : "Escalating"}: ${trainer.name} — 15 min to confirm.`, "info");
     setCascadeState(CS.SEARCHING);
     clearInterval(cascadeCountdownInterval.current);
     const startTime = Date.now();
@@ -591,15 +591,15 @@ function BookingApp({ staff, onAdminClick }) {
       clearInterval(cascadeCountdownInterval.current);
       const outcome = MOCK_OUTCOMES[attempt] || "timeout";
       if (outcome === "confirm") {
-        logCascade(`${trainer.name} confirmed! ?`, "success");
+        logCascade(`${trainer.name} confirmed! ✓`, "success");
         setCurrentTrainer(trainer);
         setTraineeConfirmed(tc => {
-          if (tc) { setCascadeState(CS.BOTH); logCascade("Both confirmed � Teams link sent!", "success"); }
+          if (tc) { setCascadeState(CS.BOTH); logCascade("Both confirmed — Teams link sent!", "success"); }
           else { setCascadeState(CS.TRAINER_CONFIRMED); logCascade("Waiting for trainee RSVP (24hr deadline).", "info"); }
           return tc;
         });
       } else {
-        logCascade(`${trainer.name} did not respond � escalating.`, "warn");
+        logCascade(`${trainer.name} did not respond — escalating.`, "warn");
         startCascadeAttempt(attempt + 1, trainers);
       }
     }, CASCADE_WINDOW_MS);
@@ -609,7 +609,7 @@ function BookingApp({ staff, onAdminClick }) {
     setTraineeConfirmed(true);
     logCascade(`Trainee ${booking?.trainee?.name} confirmed.`, "success");
     setCascadeState(prev => {
-      if (prev === CS.TRAINER_CONFIRMED) { logCascade("Both confirmed � Teams link sent!", "success"); return CS.BOTH; }
+      if (prev === CS.TRAINER_CONFIRMED) { logCascade("Both confirmed — Teams link sent!", "success"); return CS.BOTH; }
       return prev;
     });
   }
@@ -670,9 +670,9 @@ function BookingApp({ staff, onAdminClick }) {
           <div style={{ display:"flex", alignItems:"center", gap:6 }}>
             <span style={{ width:6, height:6, borderRadius:"50%", background:"#3ecf8e", display:"inline-block" }} />
             <span style={{ fontSize:11, color:"#3ecf8e" }}>Live</span>
-            <span style={{ fontSize:10, color:"#3a3a5a" }}>� sync {minsUntilRefresh}m</span>
+            <span style={{ fontSize:10, color:"#3a3a5a" }}>· sync {minsUntilRefresh}m</span>
           </div>
-          <button className="ghost-btn" style={{ fontSize:11, padding:"5px 12px" }} onClick={onAdminClick}>? Admin</button>
+          <button className="ghost-btn" style={{ fontSize:11, padding:"5px 12px" }} onClick={onAdminClick}>⚙ Admin</button>
         </div>
       </header>
 
@@ -683,7 +683,7 @@ function BookingApp({ staff, onAdminClick }) {
             <div key={i} style={{ display:"contents" }}>
               <div style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:3 }}>
                 <div className="step-dot" style={{ background:i<=step?"#6b63ff":"#12121a", border:i<=step?"none":"1px solid #2a2a3a", color:i<=step?"#fff":"#4a4a5a", fontSize:10 }}>
-                  {i<step?"?":i+1}
+                  {i<step?"✓":i+1}
                 </div>
                 <span style={{ fontSize:"9px", color:i===step?"#9a94ff":"#3a3a4a", textTransform:"uppercase", letterSpacing:"0.06em", whiteSpace:"nowrap" }}>{s}</span>
               </div>
@@ -695,7 +695,7 @@ function BookingApp({ staff, onAdminClick }) {
 
       <main style={{ flex:1, padding:"22px", maxWidth:600, margin:"0 auto", width:"100%" }}>
 
-        {/* STEP 0 � Appointment Type */}
+        {/* STEP 0 — Appointment Type */}
         {step === 0 && (
           <div className="fade-up">
             <h2 style={{ fontFamily:"'Fraunces',serif", fontSize:24, fontWeight:300, marginBottom:6, color:"#fff" }}>What type of appointment?</h2>
@@ -709,18 +709,18 @@ function BookingApp({ staff, onAdminClick }) {
                       <div style={{ fontSize:15, fontWeight:600, color: apptType===key?"#fff":"#c8c4bc", marginBottom:2 }}>{label}</div>
                       <div style={{ fontSize:12, color:"#5a5a7a" }}>{APPT_DESCRIPTIONS[key]}</div>
                     </div>
-                    {apptType===key && <span style={{ marginLeft:"auto", color:"#6b63ff", fontSize:18 }}>?</span>}
+                    {apptType===key && <span style={{ marginLeft:"auto", color:"#6b63ff", fontSize:18 }}>✓</span>}
                   </div>
                 </button>
               ))}
             </div>
             <div style={{ marginTop:22, display:"flex", justifyContent:"flex-end" }}>
-              <button className="primary-btn" disabled={!apptType} onClick={() => setStep(1)}>Continue ?</button>
+              <button className="primary-btn" disabled={!apptType} onClick={() => setStep(1)}>Continue →</button>
             </div>
           </div>
         )}
 
-        {/* STEP 1 � Date (+ state for assessment) */}
+        {/* STEP 1 — Date (+ state for assessment) */}
         {step === 1 && (
           <div className="fade-up">
             <h2 style={{ fontFamily:"'Fraunces',serif", fontSize:24, fontWeight:300, marginBottom:6, color:"#fff" }}>Choose a date</h2>
@@ -731,7 +731,7 @@ function BookingApp({ staff, onAdminClick }) {
               <div style={{ marginBottom:18 }}>
                 <label style={{ fontSize:11, color:"#6a6a8a", textTransform:"uppercase", letterSpacing:"0.08em", display:"block", marginBottom:6 }}>Select Your State</label>
                 <select className="input-field select" value={selectedState||""} onChange={e => { setSelectedState(e.target.value); setSelectedDate(null); setSelectedSlot(null); }}>
-                  <option value="">Choose a state�</option>
+                  <option value="">Choose a state…</option>
                   {US_STATES.map(s => <option key={s}>{s}</option>)}
                 </select>
                 {selectedState && (
@@ -770,21 +770,21 @@ function BookingApp({ staff, onAdminClick }) {
               </>
             )}
             <div style={{ marginTop:22, display:"flex", justifyContent:"space-between" }}>
-              <button className="ghost-btn" onClick={() => { setStep(0); setSelectedDate(null); setSelectedSlot(null); setSelectedState(null); }}>? Back</button>
-              <button className="primary-btn" disabled={!selectedDate} onClick={() => setStep(2)}>Continue ?</button>
+              <button className="ghost-btn" onClick={() => { setStep(0); setSelectedDate(null); setSelectedSlot(null); setSelectedState(null); }}>← Back</button>
+              <button className="primary-btn" disabled={!selectedDate} onClick={() => setStep(2)}>Continue →</button>
             </div>
           </div>
         )}
 
-        {/* STEP 2 � Time */}
+        {/* STEP 2 — Time */}
         {step === 2 && (
           <div className="fade-up">
             <h2 style={{ fontFamily:"'Fraunces',serif", fontSize:24, fontWeight:300, marginBottom:6, color:"#fff" }}>Choose a time</h2>
-            <p style={{ color:"#5a5a7a", fontSize:13, marginBottom:6 }}>{formatDate(selectedDate)} � {duration} min session</p>
+            <p style={{ color:"#5a5a7a", fontSize:13, marginBottom:6 }}>{formatDate(selectedDate)} · {duration} min session</p>
             {bookingError && (
               <div className="error-box" style={{ marginBottom:12 }}>
-                ?? {bookingError}
-                <button onClick={() => setBookingError(null)} style={{ float:"right", background:"none", border:"none", color:"#ff7070", cursor:"pointer" }}>?</button>
+                ⚠️ {bookingError}
+                <button onClick={() => setBookingError(null)} style={{ float:"right", background:"none", border:"none", color:"#ff7070", cursor:"pointer" }}>✕</button>
               </div>
             )}
             <div className="notice-box" style={{ marginBottom:16 }}>Availability is live-synced from CentralReach.</div>
@@ -794,19 +794,19 @@ function BookingApp({ staff, onAdminClick }) {
                   {availableSlots.map(slot => (
                     <button key={slot} className={`slot-btn${selectedSlot===slot?" selected":""}`} onClick={() => setSelectedSlot(slot)}>
                       <div style={{ fontSize:13 }}>{formatTime(slot)}</div>
-                      <div style={{ fontSize:10, opacity:.55, marginTop:2 }}>? {formatTime(minsToTime(timeToMins(slot)+duration))}</div>
+                      <div style={{ fontSize:10, opacity:.55, marginTop:2 }}>→ {formatTime(minsToTime(timeToMins(slot)+duration))}</div>
                     </button>
                   ))}
                 </div>
             }
             <div style={{ marginTop:22, display:"flex", justifyContent:"space-between" }}>
-              <button className="ghost-btn" onClick={() => { setStep(1); setSelectedSlot(null); setBookingError(null); }}>? Back</button>
-              <button className="primary-btn" disabled={!selectedSlot} onClick={() => setStep(3)}>Continue ?</button>
+              <button className="ghost-btn" onClick={() => { setStep(1); setSelectedSlot(null); setBookingError(null); }}>← Back</button>
+              <button className="primary-btn" disabled={!selectedSlot} onClick={() => setStep(3)}>Continue →</button>
             </div>
           </div>
         )}
 
-        {/* STEP 3 � Details */}
+        {/* STEP 3 — Details */}
         {step === 3 && (
           <div className="fade-up">
             <h2 style={{ fontFamily:"'Fraunces',serif", fontSize:24, fontWeight:300, marginBottom:6, color:"#fff" }}>Your details</h2>
@@ -827,7 +827,7 @@ function BookingApp({ staff, onAdminClick }) {
                 ["Type", APPT_LABELS[apptType]],
                 ...(needsState && selectedState ? [["State", selectedState]] : []),
                 ["Date", formatDate(selectedDate)],
-                ["Time", `${formatTime(selectedSlot)} � ${formatTime(minsToTime(timeToMins(selectedSlot)+duration))}`],
+                ["Time", `${formatTime(selectedSlot)} – ${formatTime(minsToTime(timeToMins(selectedSlot)+duration))}`],
               ].map(([label, val]) => (
                 <div key={label} style={{ display:"flex", justifyContent:"space-between", marginBottom:5 }}>
                   <span style={{ color:"#6a6a8a", fontSize:12 }}>{label}</span>
@@ -836,32 +836,32 @@ function BookingApp({ staff, onAdminClick }) {
               ))}
             </div>
             <div style={{ marginTop:18, display:"flex", justifyContent:"space-between" }}>
-              <button className="ghost-btn" onClick={() => setStep(2)}>? Back</button>
+              <button className="ghost-btn" onClick={() => setStep(2)}>← Back</button>
               <button className="primary-btn" disabled={!traineeInfo.name||!traineeInfo.email||submitting} onClick={handleBook}>
-                {submitting ? <span style={{ display:"flex", alignItems:"center", gap:7 }}><span className="spinner" />Checking�</span> : "Confirm Booking ?"}
+                {submitting ? <span style={{ display:"flex", alignItems:"center", gap:7 }}><span className="spinner" />Checking…</span> : "Confirm Booking →"}
               </button>
             </div>
           </div>
         )}
 
-        {/* STEP 4 � Confirmed + Cascade */}
+        {/* STEP 4 — Confirmed + Cascade */}
         {step === 4 && booking && (
           <div className="fade-up">
             <div style={{ textAlign:"center", marginBottom:22 }}>
               <div style={{ fontSize:38, marginBottom:8 }}>
-                {cascadeState===CS.BOTH?"??":cascadeState===CS.FAILED?"??":"?"}
+                {cascadeState===CS.BOTH?"🎉":cascadeState===CS.FAILED?"😔":"✦"}
               </div>
               <h2 style={{ fontFamily:"'Fraunces',serif", fontSize:24, fontWeight:300, color:"#fff", marginBottom:5 }}>
                 {cascadeState===CS.BOTH?"You're all set!"
                   :cascadeState===CS.FAILED?"Session Cancelled"
-                  :cascadeState===CS.SEARCHING?"Finding Your Staff�"
-                  :cascadeState===CS.TRAINER_CONFIRMED?"Staff Confirmed ?"
+                  :cascadeState===CS.SEARCHING?"Finding Your Staff…"
+                  :cascadeState===CS.TRAINER_CONFIRMED?"Staff Confirmed ✓"
                   :"Booking Received"}
               </h2>
               <p style={{ color:"#5a5a7a", fontSize:13, lineHeight:1.7 }}>
                 {cascadeState===CS.BOTH && "Both parties confirmed. A Teams link has been sent to both of you."}
                 {cascadeState===CS.FAILED && "We couldn't confirm staff for this slot. Please select a new time."}
-                {cascadeState===CS.SEARCHING && "We're working on confirming your session � you'll have an update within 45 minutes."}
+                {cascadeState===CS.SEARCHING && "We're working on confirming your session — you'll have an update within 45 minutes."}
                 {cascadeState===CS.TRAINER_CONFIRMED && "Staff confirmed! Please confirm your attendance below to receive the Teams link."}
                 {(cascadeState===CS.AWAITING||cascadeState===CS.IDLE) && "Your booking is in. Staff have been notified and will confirm shortly."}
               </p>
@@ -873,20 +873,20 @@ function BookingApp({ staff, onAdminClick }) {
                 ["Appointment", APPT_LABELS[booking.apptType]],
                 ...(needsState && selectedState ? [["State", selectedState]] : []),
                 ["Date", formatDate(booking.date)],
-                ["Time", `${formatTime(booking.time)} � ${formatTime(booking.endTime)}`],
+                ["Time", `${formatTime(booking.time)} – ${formatTime(booking.endTime)}`],
                 ["Name", booking.trainee.name],
                 ["Your RSVP", traineeConfirmed
-                  ? <span style={{ color:"#3ecf8e" }}>? Confirmed</span>
-                  : <span style={{ color:"#e8a844" }}>? Pending � confirm by 24hrs prior</span>],
+                  ? <span style={{ color:"#3ecf8e" }}>✓ Confirmed</span>
+                  : <span style={{ color:"#e8a844" }}>⏳ Pending — confirm by 24hrs prior</span>],
                 ["Staff RSVP", cascadeState===CS.BOTH||cascadeState===CS.TRAINER_CONFIRMED
-                  ? <span style={{ color:"#3ecf8e" }}>? Confirmed</span>
+                  ? <span style={{ color:"#3ecf8e" }}>✓ Confirmed</span>
                   : cascadeState===CS.FAILED
-                    ? <span style={{ color:"#ff7070" }}>? No response</span>
+                    ? <span style={{ color:"#ff7070" }}>✕ No response</span>
                     : cascadeState===CS.SEARCHING
-                      ? <span style={{ color:"#e8a844" }}>? Escalating�</span>
-                      : <span style={{ color:"#e8a844" }}>? Awaiting confirmation</span>],
+                      ? <span style={{ color:"#e8a844" }}>⏳ Escalating…</span>
+                      : <span style={{ color:"#e8a844" }}>⏳ Awaiting confirmation</span>],
                 ["Teams Link", cascadeState===CS.BOTH
-                  ? <span style={{ color:"#3ecf8e" }}>? Sent to both</span>
+                  ? <span style={{ color:"#3ecf8e" }}>✓ Sent to both</span>
                   : <span style={{ color:"#3a3a5a" }}>Sent when both confirm</span>],
               ].map(([label, val]) => (
                 <div key={label} className="confirm-row">
@@ -912,26 +912,26 @@ function BookingApp({ staff, onAdminClick }) {
             {/* Trainee confirm button */}
             {!traineeConfirmed && cascadeState!==CS.FAILED && cascadeState!==CS.EXPIRED && (
               <div style={{ marginTop:12 }}>
-                <button className="confirm-btn" onClick={handleTraineeConfirm}>? Confirm My Attendance</button>
+                <button className="confirm-btn" onClick={handleTraineeConfirm}>✓ Confirm My Attendance</button>
                 <div style={{ fontSize:10, color:"#4a4a6a", textAlign:"center", marginTop:5 }}>
                   A confirmation request is also being sent to {booking.trainee.email}
                 </div>
               </div>
             )}
 
-            {cascadeState===CS.BOTH && <div className="success-box" style={{ marginTop:12 }}>?? Teams link sent to {booking.trainee.email} and your assigned staff member.</div>}
+            {cascadeState===CS.BOTH && <div className="success-box" style={{ marginTop:12 }}>🎉 Teams link sent to {booking.trainee.email} and your assigned staff member.</div>}
 
             {cascadeState!==CS.FAILED && (
               <div style={{ marginTop:10, background:"rgba(255,200,80,.06)", border:"1px solid rgba(255,200,80,.2)", borderRadius:8, padding:"10px 14px", fontSize:12, color:"#c8a84a" }}>
-                ? RSVP reminder sent 24 hours before your session to {booking.trainee.email}.
+                ⏰ RSVP reminder sent 24 hours before your session to {booking.trainee.email}.
               </div>
             )}
 
             {cascadeState===CS.FAILED && (
               <>
-                <div className="error-box" style={{ marginTop:12 }}>We were unable to confirm staff for this slot. Please select a new time � your slot has been released.</div>
+                <div className="error-box" style={{ marginTop:12 }}>We were unable to confirm staff for this slot. Please select a new time — your slot has been released.</div>
                 <button className="primary-btn" style={{ width:"100%", marginTop:10 }} onClick={() => { setStep(2); setSelectedSlot(null); setBooking(null); setCascadeState(CS.IDLE); setCascadeLog([]); setTraineeConfirmed(false); }}>
-                  Select a New Time ?
+                  Select a New Time →
                 </button>
               </>
             )}
@@ -961,7 +961,7 @@ function BookingApp({ staff, onAdminClick }) {
       </main>
 
       <footer style={{ padding:"10px 22px", borderTop:"1px solid #1a1a2a", textAlign:"center", fontSize:"10px", color:"#3a3a4a", letterSpacing:".06em" }}>
-        SCHEDULING SYSTEM � PROTOTYPE � MOCK DATA ONLY
+        SCHEDULING SYSTEM · PROTOTYPE · MOCK DATA ONLY
       </footer>
     </div>
   );
